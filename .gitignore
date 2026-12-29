@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.DS_Store
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.wav
+data/
