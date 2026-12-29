@@ -1,35 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="312" viewBox="0 0 960 312" role="img" aria-labelledby="title desc">
-<title id="title">A lost signal ends observation of the alarm</title><desc id="desc">Synthetic replay. Below 30 FPS from 0 to 12 seconds. Fall observed from 12 to 16 seconds. Offline from 16 to 24 seconds.</desc>
-<rect width="960" height="312" fill="#0d1d28" rx="16"/>
-<g font-family="Arial, Helvetica, sans-serif">
-<text x="28" y="34" font-size="16" fill="#69e5c0" font-weight="700" text-anchor="start">TELEMETRY   /   DEVICE 01</text>
-<text x="921" y="34" font-size="15" fill="#afc4d3" font-weight="700" text-anchor="end">SYNTHETIC REPLAY   /   SECONDS</text>
-<text x="28" y="76" font-size="28" fill="#e8f1f6" font-weight="700" text-anchor="start">A lost signal ends observation of the alarm</text>
-<path d="M205.0 99 V263" stroke="#304a5d"/>
-<text x="205.0" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">0</text>
-<path d="M313.46 99 V263" stroke="#304a5d"/>
-<text x="313.46" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">4</text>
-<path d="M421.92 99 V263" stroke="#304a5d"/>
-<text x="421.92" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">8</text>
-<path d="M476.15 99 V263" stroke="#304a5d"/>
-<text x="476.15" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">10</text>
-<path d="M530.38 99 V263" stroke="#304a5d"/>
-<text x="530.38" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">12</text>
-<path d="M638.85 99 V263" stroke="#304a5d"/>
-<text x="638.85" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">16</text>
-<path d="M747.31 99 V263" stroke="#304a5d"/>
-<text x="747.31" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">20</text>
-<path d="M855.77 99 V263" stroke="#304a5d"/>
-<text x="855.77" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">24</text>
-<path d="M910.0 99 V263" stroke="#304a5d"/>
-<text x="910.0" y="289" font-size="17" fill="#bed1df" font-weight="400" text-anchor="middle">26</text>
-<text x="28" y="130" font-size="19" fill="#e8f1f6" font-weight="400" text-anchor="start">Below 30 FPS</text>
-<rect x="205.0" y="105" width="325.38" height="36" rx="5" fill="#fbc579"/>
-<text x="367.69" y="129" font-size="17" fill="#0d1d28" font-weight="700" text-anchor="middle">Confirmed at 10 s</text>
-<text x="28" y="188" font-size="19" fill="#e8f1f6" font-weight="400" text-anchor="start">Fall observed</text>
-<rect x="530.38" y="163" width="108.47" height="36" rx="5" fill="#81c5ff"/>
-<text x="584.615" y="187" font-size="17" fill="#0d1d28" font-weight="700" text-anchor="middle">12–16 s</text>
-<text x="28" y="246" font-size="19" fill="#e8f1f6" font-weight="400" text-anchor="start">Offline</text>
-<rect x="638.85" y="221" width="216.92" height="36" rx="5" fill="#69e5c0"/>
-<text x="747.31" y="245" font-size="17" fill="#0d1d28" font-weight="700" text-anchor="middle">Confirmed at 20 s</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318" role="img" aria-labelledby="title desc">
+<title id="title">Find the needle tip and confirm the reading</title>
+<desc id="desc">An example dial has a tip at 280 degrees and a short counterweight at 100 degrees. Four consistent synthetic readings keep the median at 120 degrees Celsius despite three outliers.</desc>
+<rect width="960" height="318" rx="16" fill="#0d1d28"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#e7f3fb">
+<g font-weight="700" font-size="17" letter-spacing="1" fill="#69e5c0">
+<text x="25" y="34">01   RESOLVE THE TIP</text>
+<text x="442" y="34">02   CONFIRM THE READING</text>
+</g>
+<path d="M412 24V293" stroke="#38505c"/>
+<circle cx="147" cy="166" r="106" fill="#122b38" stroke="#7995a7" stroke-width="2"/>
+<circle cx="147" cy="166" r="78" fill="none" stroke="#245d5c" stroke-width="13"/>
+<circle cx="147" cy="166" r="97" fill="none" stroke="#95b5c6" stroke-width="8" stroke-dasharray="2 10.19"/>
+<g transform="rotate(10 147 166)">
+<path d="M57 166L147 162V170Z" fill="#69e5c0"/>
+<path d="M147 166H192" stroke="#f6bf75" stroke-width="12"/>
+</g>
+<circle cx="147" cy="166" r="9" fill="#c6dce9"/>
+<g font-size="17">
+<path d="M75 149L112 110H271" fill="none" stroke="#69e5c0"/>
+<text x="275" y="115" fill="#69e5c0">Tip ring</text>
+<path d="M191 174L234 216H258" fill="none" stroke="#f6bf75"/>
+<text x="263" y="222" fill="#f6bf75">Counterweight</text>
+<text x="147" y="299" text-anchor="middle">120 °C</text>
+<text x="442" y="69" fill="#b5cddc">Synthetic readings   /   °C</text>
+</g>
+<g stroke="#395260"><path d="M444 105H927M444 169H927M444 226H927"/></g>
+<g fill="#69e5c0" font-size="20" text-anchor="middle">
+<circle cx="470" cy="227" r="6"/><circle cx="541" cy="225" r="6"/><circle cx="612" cy="226" r="6"/><circle cx="683" cy="226" r="6"/>
+<text x="470" y="207">119</text><text x="541" y="205">121</text><text x="612" y="206">120</text><text x="683" y="206">120</text>
+<g fill="#f6bf75">
+<circle cx="754" cy="118" r="6"/><circle cx="825" cy="116" r="6"/><circle cx="896" cy="117" r="6"/>
+<text x="754" y="98">278</text><text x="825" y="96">281</text><text x="896" y="97">279</text>
+</g>
+</g>
+<path d="M683 226H925" stroke="#69e5c0" stroke-dasharray="6 4" stroke-width="3"/>
+<text x="444" y="284" font-size="21" font-weight="700">4 of 7 agree</text>
+<text x="924" y="284" text-anchor="end" font-size="21" fill="#69e5c0">Median 120 °C</text>
 </g></svg>

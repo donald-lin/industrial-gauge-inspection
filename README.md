@@ -1,50 +1,46 @@
-# Robot monitoring lab
+# Industrial gauge inspection on a quadruped robot
 
-**[Watch the robot inspect a gauge · 22 s](https://youtu.be/6RnczEzJYv0)**  ·  [Watch the fall detection demo · 12 s](https://www.youtube.com/watch?v=PV0XC2tC0Ik)  ·  [Read the monitor](monitor.py)
+[**Watch the 22-second gauge demo**](https://youtu.be/6RnczEzJYv0) · [Try the interactive example](https://donald-lin.github.io/gauge-reader.html) · [Read the decision logic](gauge.py)
 
-The robot reports a fall at 12 seconds. Four seconds later its telemetry disappears. **Did the person recover, or did the monitor simply lose sight of the robot?**
+A thermometer was below 50 °C. My early reader reported **227 °C**. The camera saw a tiny dial, and the short, thick counterweight and nearby red markings produced a stronger response than the needle tip.
 
-I built this offline version of my monitoring service to explore that distinction. A Python replay turns two-second polls into SQLite incidents and Prometheus text metrics. The videos show the robot that motivated the work. The trace below uses synthetic data.
+In my graduate research, I separated two questions. Where is the needle axis? Which end of that axis points to the scale? When the image cannot support an answer, the reader withholds the measurement.
 
-![A low frame rate starts at 0 seconds and is confirmed at 10. A fall alarm starts at 12. An outage starts at 16 and is confirmed at 20.](trace.svg)
+![A calibrated ring distinguishes the needle tip from its counterweight. Seven synthetic readings illustrate how four consistent samples determine the median.](trace.svg)
 
-## Reproduce the trace
+## From camera to measurement
 
-Run from the repository root with Python 3.10+. No installation or device access is required.
+1. **Find the gauge.** YOLO proposes candidates. CLIP and a reference image help verify the target. The pan-tilt-zoom camera centers and enlarges the dial.
+2. **Register the scale.** SIFT matches and RANSAC map calibration points into the live image so the center and scale move with the gauge.
+3. **Resolve the direction.** After finding the axis near the hub, compare the two ends in a narrow ring that only the tip should reach. On the test thermometer this was roughly 68–80% of the radius. Require a minimum response of 0.05 and a 1.4× advantage.
+4. **Check image quality.** The standard path requires a dial at least 350 pixels wide, sharpness of at least 60 and angular prominence of at least 0.08. A separate small-dial method handles some distant views.
+5. **Confirm the reading.** Of the last seven numeric readings, find the largest group within a tolerance around one candidate. Require at least four members and report their median. The tolerance is 3% of the scale span, or 6% for small dials, with a floor of one scale unit.
+
+## Reproduce two decisions
+
+With Python 3.10+ and no dependencies, run
 
 ```sh
-python3 monitor.py
+python3 gauge.py
 python3 -m unittest -v
 ```
 
-The example uses an in-memory database. It prints the incident table, saved gauge readings and a Prometheus snapshot to the terminal.
+[The example](gauge.py) starts with synthetic features after registration. Switch the two ring scores to see the wrong end give 300 °C instead of 120 °C. Then try two nearly equal scores. The reader declines to choose a tip.
 
-| Incident | First observed | Confirmed | End | Reason |
-| --- | ---: | ---: | ---: | --- |
-| Low FPS | 0 s | 10 s | 12 s | Frame rate recovered |
-| Fall alarm | 12 s | 12 s | 16 s | Lost signal, outcome unknown |
-| Offline | 16 s | 20 s | 24 s | Telemetry resumed |
+The second example feeds the voter four consistent values followed by three outliers. The displayed result stays at 120 °C. [Tests](test_gauge.py) cover scale wraparound, counterclockwise dials, threshold boundaries, ambiguous tips, window expiry and tied groups.
 
-### Keep onset and confirmation separate
+This focused implementation omits image acquisition, inference, pixel-level registration, temporal angle fusion and the small-dial image estimator. It withholds out-of-arc values while the research system can also flag a reading as below or above range.
 
-The first missed poll immediately sets `robot_up` to zero and removes the stale FPS reading. After three misses at 16, 18 and 20 seconds, the monitor records an outage starting at 16 seconds. A device that has never connected cannot trigger an outage. Low FPS requires ten seconds below 30 FPS with no missing samples.
+## What the physical tests showed
 
-A partial unique index allows one open incident per type. On restart, the single writer marks unfinished incidents with reason `restart` and leaves the end time unknown. This protects the distinction between a confirmed recovery and the end of observation.
+These results come from Chapter 7 of my thesis. The reference readings were visual estimates. Each row describes a separate test.
 
-### Keep small changes from hiding drift
+| Setting | Observation | Limit |
+| --- | --- | --- |
+| Lab thermometer, five zoom settings, 50 trials | Withheld all 20 readings at the two smallest sizes. Correctly reported below range in the other 30. | Tests the size check at one needle position. |
+| Lab thermometer near 120 °C, 20 trials | Maximum difference of 1.9 °C, about 0.8% of full scale. | One region of the scale, using a visual reference. |
+| Plant pressure gauge, one trial | Correctly flagged low pressure. The numerical reading differed by 3.5% of full scale. | Manual focus. One field observation cannot establish general accuracy. |
 
-For each gauge, compare the next valid reading to the **last saved** value. Log a change in state immediately. For an unchanged state, save only when the absolute difference exceeds 1% of the last saved magnitude, with a floor of 1e-9.
+The next evaluation would use calibrated references, more gauge styles and a broader range of needle positions.
 
-| Reading | State | Action |
-| ---: | --- | --- |
-| 100 | Normal | Save the first sample |
-| 101 | Normal | Skip at the 1% boundary |
-| 101 | Warning | Save the transition |
-| Missing | Uncertain | Reject |
-| 103 | Warning | Save the change |
-
-The [tests](test_monitor.py) exercise accumulated drift, invalid values, independent instruments, short slowdowns, outages, stale metrics and recovery after a restart. The 1% band is a logging choice. Sensor calibration and process control require separate validation.
-
-## Boundaries
-
-The public replay uses one writer for one device and emits text on demand. It leaves out live polling, dashboards, deployment configuration and maintenance records. For the upstream vision decision, see the [rescue robot replay](https://github.com/donald-lin/edge-ai-rescue-robot). For an example of rejecting unreliable measurements before logging, [try the gauge reader](https://donald-lin.github.io/gauge-reader.html).
+[Related research on fall detection](https://github.com/donald-lin/edge-ai-rescue-robot) · [Watch the 12-second robot demo](https://www.youtube.com/watch?v=PV0XC2tC0Ik)
